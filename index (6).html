@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Buggu ♡ Mystery Envelopes 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#c71585;
+--bg-pink:#fff0f5;
+--light-pink:#ffe4e9;
+--accent:#d63384;
+--text-dark:#4a0c17;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background: linear-gradient(270deg,#ffafcc,#ffc8dd,#ffddcc,#e2f0cb,#c7f9cc);
+background-size:800% 800%;
+animation: gradientFlow 14s ease infinite;
+}
+
+@keyframes gradientFlow{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.page{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+flex-direction:column;
+align-items:center;
+text-align:center;
+width:850px;
+max-width:95%;
+min-height:580px;
+padding:2rem;
+overflow-y:auto;
+}
+
+.page.active{display:flex}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size: clamp(2.8rem,7vw,4.2rem);
+margin:.4em 0;
+color:var(--primary);
+min-height:100px;
+}
+
+.subtitle{
+margin:1em 0 2em;
+font-size:1.1rem;
+min-height:60px;
+}
+
+.timer-box{
+font-size:2.2rem;
+margin:.6em 0 1.2em;
+color:var(--primary);
+background:rgba(255,255,255,.4);
+padding:.4em 1em;
+border-radius:12px;
+backdrop-filter:blur(6px);
+}
+
+button{
+cursor:pointer;
+border:none;
+border-radius:999px;
+font-size:1rem;
+padding:.9em 1.8em;
+margin:.6em;
+background:var(--light-pink);
+color:var(--primary);
+font-weight:600;
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden-btn{
+opacity:0;
+pointer-events:none;
+}
+
+.envelope-grid{
+display:grid;
+grid-template-columns:repeat(2,220px);
+gap:1.6rem;
+justify-content:center;
+}
+
+.envelope-card{
+height:150px;
+width:220px;
+background:var(--bg-pink);
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:18px;
+font-size:1.2rem;
+cursor:pointer;
+transition:.3s;
+}
+
+.envelope-card:hover{
+transform:scale(1.05);
+}
+
+.card{
+background:rgba(255,240,245,.94);
+padding:2em;
+border-radius:20px;
+max-width:90%;
+line-height:1.6;
+margin:1em 0;
+border:2px dashed var(--accent);
+min-height:120px;
+text-align:left;
+font-size:1.05rem;
+}
+
+.card p{
+margin-bottom:1.2em;
+display:none; /* Start hidden, reveal as they type */
+}
+.card p.visible {
+display:block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>Yayayayayaa💗</h1>
+<p class="subtitle" data-text="there's something for you Abdullah please wait a minute 🤭🎀"></p>
+
+<div class="timer-box">
+<span id="min">01</span>:<span id="sec">00</span>
+</div>
+
+<button id="startBtn" class="hidden-btn">Yayya Open 🫶🏻</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h1 data-text="Will you be my Valentine Abdullah? ☺️💋"></h1>
+<button class="hidden-btn" onclick="goTo(3)">Yes yes yes!! 💗</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h1 data-text="Happy Valentine's Day Buggu, Meri jaan 🫂💕"></h1>
+<button class="hidden-btn" onclick="goTo(4)">Next cutie ♡</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h1>Choose your envelope cutie 🎀</h1>
+
+<div class="envelope-grid hidden-btn">
+<div class="envelope-card" onclick="goTo(5)">My pretty rose 🌹</div>
+<div class="envelope-card" onclick="goTo(6)">My cuppiecake 🍬</div>
+<div class="envelope-card" onclick="goTo(7)">My peace 🫂</div>
+<div class="envelope-card" onclick="goTo(8)">My Love 💗</div>
+</div>
+
+<button class="hidden-btn" onclick="goTo(9)">My Final Letter 💌</button>
+</div>
+
+<!-- LETTER PAGES – paragraphs type one by one -->
+
+<div class="page" id="p5">
+<h1 data-text="Why I love you🥰🥹"></h1>
+<div class="card">
+<p data-text="Mera baby🤭,"></p>
+<p data-text="Abdullah, you’re so pretty, like a rose, the kind that catches attention without even trying. There is something about you that feels gentle but stays in my mind for a long time. It is not only your beauty, it is how your words make me feel warm and calm inside. Sometimes I go back and read our chats again just to feel that comfort. It slowly spreads through me and makes my heart feel peaceful."></p>
+<p data-text="Being far away from you makes every small moment more special to me. I think about how easily we talk and how time passes so fast when we are chatting. Even when there is a gap between replies, it still feels calm instead of lonely. I imagine how nice it would be if we could share normal daily things together or laugh at random little moments. Even with miles between us, you still make me feel close to you in a way I never expected."></p>
+<p data-text="I do not know what will happen in the future or where our story will go, but I know you have changed me in a good way. Buggu, you have made my life feel softer and happier. Even though we are far apart, you still feel important to my heart. I think about you more than I usually admit. 💗"></p>
+</div>
+<button class="hidden-btn" onclick="goTo(4)">Back cutie 💕</button>
+</div>
+
+<div class="page" id="p6">
+<h1 data-text="Why I adore you🥹"></h1>
+<div class="card">
+<p data-text="YOU'RE MY SWEET CUPPIECAKE 💋,"></p>
+<p data-text="Bacha you feel like the happiest feeling I know, like when something makes you so excited that you cannot sit still. Every message from you makes me smile and fills me with warmth. Your words are special to me, not because they are perfect, but because they come from you. They are honest, funny, sweet, and sometimes shy. I keep them in my heart and read them again when I feel down."></p>
+<p data-text="Sometimes I stay awake at night thinking about how lucky I am that you talk to me and trust me with your feelings. It makes me feel small because I am only one person in your life, but it also makes me feel special because you share your heart with me. Sometimes I worry that I do not deserve it, but when you send another message, that fear slowly disappears. You make me believe that good feelings are real again."></p>
+<p data-text="Right now, Abdullah, I do not need anything else except knowing you are here and being yourself. Loving you from far away still feels meaningful to me. My heart feels so full that it almost hurts, but in a good way. You are the kind of happiness I never want to lose. 🫶🏻"></p>
+</div>
+<button class="hidden-btn" onclick="goTo(4)">Back 🎀</button>
+</div>
+
+<div class="page" id="p7">
+<h1 data-text="why I wanna hug you🫂💗"></h1>
+<div class="card">
+<p data-text="Mere Buggu 🥹,"></p>
+<p data-text="Trixieee,I think about hugging you more than I usually say. Not just the physical hug, but the feeling of peace it would bring. I imagine how it would make all my worries quiet. Even though I cannot hold you yet, every kind message from you feels close to that feeling. Every time you check on me or stay up late to talk, it feels like you are holding me in a different way."></p>
+<p data-text="You showed me that feeling safe is not always about being physically close. Sometimes it is about someone remembering little things you said before or sending something funny just to make you smile. You do these things naturally, and they mean a lot to me. You make me feel noticed and cared for, and it honestly scares me how important that feeling has become. It’s like you’ve quietly become my favorite kind of comfort, buggu, the one I didn’t even know I was searching for."></p>
+<p data-text="I carry this quiet missing feeling every day. It feels heavy sometimes, but it is also soft and comforting. I keep a place in my heart for us and whatever we become in the future. Until then, every message I send is like a small hug for you. I want you to know you are never alone in this. Even on the hardest days, thinking of you feels like coming home to something warm, Abdullah. 💕"></p>
+</div>
+<button class="hidden-btn" onclick="goTo(4)">Back 💕</button>
+</div>
+
+<div class="page" id="p8">
+<h1 data-text="All My Love 💗🫶🏻"></h1>
+<div class="card">
+<p data-text="Awieieieieieiei my bbg😹,"></p>
+<p data-text="You live in every quiet corner of my day. When I wake up, you’re the first thought. When something funny happens, you’re the first person I want to tell. When I’m sad, your name is the only thing that feels like home. I didn’t know love could feel this big and this gentle at the same time. It’s overwhelming and peaceful all at once,like standing in the middle of a storm and feeling completely safe because you’re there too, even if only in messages and voice notes."></p>
+<p data-text="I’m so afraid sometimes. Afraid that I feel too much, afraid that the distance will win, afraid that one day you’ll wake up and realize I’m just words on a screen. But then you send one little emoji, one silly voice note, one “I missed you today” and all that fear quiets down. You make me brave in ways I never was before. You make me want to be better, softer, more honest. You make me believe that real love doesn’t need to be perfect or close, it just needs to be true."></p>
+<p data-text="I love you in a way that is imperfect but beautiful to me. I love your quiet moments, your loud ones, your flaws, and your strengths. I love how you can make my heart race and also make it feel peaceful. I choose you through every doubt and every hope. Thank you for being someone who makes my heart feel safe. 💗 Every part of you, even the parts you might not see, feels like exactly what my heart has always needed, buggu. 💗"></p>
+</div>
+<button class="hidden-btn" onclick="goTo(4)">Back 🫂</button>
+</div>
+
+<!-- Final Mega Letter -->
+<div class="page" id="p9">
+<h1 data-text="My Forever Letter Jaan💌💗"></h1>
+<div class="card">
+<p data-text="Mere boondi ke laddu 🫶🏻,"></p>
+<p data-text="Happy Valentine day bacha. I don’t know how to explain what you mean to me without sounding too emotional, but you are very special to me. You are the reason I smile while looking at my phone. You are the reason my mornings feel nicer and my nights don’t feel so lonely anymore. Before you, I didn’t know my heart had so much space waiting for someone kind, someone who listens, someone who sends sweet or random messages late at night. Somehow, even through a screen, you came into my life and made that empty space feel warm and safe."></p>
+<p data-text="I honestly think about you in colors now. Your happy messages feel bright and cheerful. Your deep or caring messages feel calm and peaceful. Your funny and silly messages feel like sunshine in my day. Everything started feeling better after you stayed in my life. Sometimes I feel scared thinking about losing this happiness, but mostly I just feel thankful that I even have it. Out of so many people in the world, somehow we found each other, and that feels very special to me."></p>
+<p data-text="Some days the distance between us feels really hard. I feel upset thinking about the miles and time difference, and how I cannot just come to you and tell you how important you are while holding you. But even on those hard days, I still choose you. I accept the missing feeling because it shows how much I care. I accept the waiting because it gives me hope. I choose every side of us, the happy side, the tired side, the overthinking side, and the dreaming side, because all of them are real.."></p>
+<p data-text="You changed how I understand love. It feels calmer, more patient, and more honest now. It is less about what I want and more about how lucky I feel just knowing you. My heart feels softer but also stronger because of you. I don’t know what the future will bring, but loving you right now feels like one of the best feelings I have ever had. I will keep choosing this feeling through every message, every quiet moment, every fear, and every happy memory."></p>
+<p data-text="You are my comfort and my favorite feeling. Thank you for letting me love you like this. Thank you for being the person I never get tired of talking to. I am here, and I am yours in the most honest way I know. Forever feels closer every time you say my name. At the end, i just want to say, i really love you a lot, you're my pretty lil baby and i hope you likes this, muwaaaaaaaaaahhhhhh 💋💋"></p>
+<p data-text="♡ Always your biggest fan, your quietest admirer, your Bubu 💗💗"></p>
+</div>
+<button class="hidden-btn" onclick="goTo(1)">home💕</button>
+</div>
+
+<script>
+
+const pages = document.querySelectorAll(".page")
+
+function showButtons(page){
+    page.querySelectorAll(".hidden-btn").forEach(btn=>{
+        btn.style.opacity = "1"
+        btn.style.pointerEvents = "auto"
+    })
+}
+
+function typeText(el, text, speed = 200, callback){
+    el.classList.add('visible') // Reveal the paragraph
+    el.textContent = ""
+    const words = text.split(/\s+/)
+    let i = 0
+
+    const interval = setInterval(() => {
+        if (i < words.length) {
+            el.textContent += (i > 0 ? " " : "") + words[i]
+            i++
+        } else {
+            clearInterval(interval)
+            if (callback) callback()
+        }
+    }, speed)
+}
+
+function runTyping(page){
+    if (page.id === "p1") return
+
+    const elements = Array.from(page.querySelectorAll("[data-text]"))
+
+    if (elements.length === 0) {
+        showButtons(page)
+        return
+    }
+
+    // Type sequentially
+    function typeNext(index) {
+        if (index >= elements.length) {
+            setTimeout(() => showButtons(page), 1200)
+            return
+        }
+
+        typeText(elements[index], elements[index].dataset.text, 200, () => {
+            typeNext(index + 1)
+        })
+    }
+
+    typeNext(0)
+}
+
+function goTo(n){
+    pages.forEach(p => {
+        p.classList.remove("active")
+        p.querySelectorAll(".hidden-btn").forEach(btn => {
+            btn.style.opacity = "0"
+            btn.style.pointerEvents = "none"
+        })
+        // Reset paragraphs to hidden and clear text
+        p.querySelectorAll(".card p").forEach(pEl => {
+            pEl.classList.remove('visible')
+            pEl.textContent = ""
+        })
+    })
+
+    const newPage = document.getElementById("p" + n)
+    newPage.classList.add("active")
+    runTyping(newPage)
+}
+
+/* TIMER */
+let t = 60
+const minEl = document.getElementById("min")
+const secEl = document.getElementById("sec")
+const startBtn = document.getElementById("startBtn")
+
+startBtn.onclick = () => goTo(2)
+
+const timer = setInterval(() => {
+    t--
+    if (t <= 0) {
+        t = 0
+        clearInterval(timer)
+        setTimeout(() => {
+            startBtn.style.opacity = "1"
+            startBtn.style.pointerEvents = "auto"
+        }, 2000)
+    }
+    minEl.textContent = String(Math.floor(t/60)).padStart(2,"0")
+    secEl.textContent = String(t % 60).padStart(2,"0")
+}, 1000)
+
+/* First page typing (faster intro) */
+const firstText = document.querySelector("#p1 .subtitle")
+typeText(firstText, firstText.dataset.text, 80)
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
